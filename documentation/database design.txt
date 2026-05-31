@@ -15,6 +15,7 @@ Generated Date: March 8, 2026
 - member_tags       : ['Member', 'Lead', 'Admin', 'Alumni']
 - applicant_status  : ['accepted', 'rejected', 'pending']
 - domains           : ['marketing', 'technical']
+- request_status_enum: ['pending', 'rejected', 'uploaded']
 
 ------------------------------------------------------------
 2. TABLE DEFINITIONS
@@ -67,12 +68,13 @@ Purpose: Junction table linking events to multiple projects (Many-to-Many).
 - project_id (int4, NOT NULL, FK -> project): Associated project.
 
 TABLE: task
-Purpose: Specific action items linked to projects.
+Purpose: Specific action items linked to projects or events.
 - task_id (int4, SERIAL, PK)
 - task_description (varchar(200), NOT NULL): What needs to be done.
 - task_assignment_date (DATE, NOT NULL): Date work began.
 - task_due_date (DATE, NOT NULL): Deadline (CHECK: due >= assignment).
-- project_id (int4, NOT NULL, FK -> project): Parent project.
+- project_id (int4, FK -> project): Parent project (Optional).
+- event_id (int4, FK -> event): Parent event (Optional).
 - completion (measures, NOT NULL, DEFAULT 'unassigned'): Current progress status.
 - completion_weightage (int4, NOT NULL, DEFAULT 3): Impact on total project completion.
 
@@ -152,6 +154,16 @@ Purpose: System for members to request assignment to a specific task.
 - member_id (int4, NOT NULL, FK -> club_member): Applicant.
 - task_id (int4, NOT NULL, FK -> task): Requested task.
 - UNIQUE (member_id, task_id): Prevents duplicate requests.
+
+TABLE: admin_upload
+Purpose: Handles requests from members to upload attachments to tasks, awaiting admin approval.
+- request_id (int4, SERIAL, PK)
+- member_id (int4, NOT NULL, FK -> club_member): Member requesting the upload.
+- request_status (request_status_enum, NOT NULL, DEFAULT 'pending'): Status of the request.
+- file_name (varchar(255), NULL): Name of the file.
+- file_type (varchar(50), NOT NULL): Extension/MIME type.
+- task_id (int4, NOT NULL, FK -> task): Target task for the attachment.
+- file_hash (varchar(64), NOT NULL): Hash of the file for security verification.
 
 ------------------------------------------------------------
 3. TRIGGERS & PROCEDURAL LOGIC

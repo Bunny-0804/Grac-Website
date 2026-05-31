@@ -1,0 +1,1 @@
+ALTER TABLE admin_upload ADD COLUMN file_hash TEXT NOT NULL;

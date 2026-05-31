@@ -1,0 +1,1 @@
+ALTER TABLE admin_upload ALTER COLUMN request_status SET DEFAULT 'pending';

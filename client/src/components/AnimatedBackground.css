@@ -1,0 +1,92 @@
+.animated-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-dark-solid);
+}
+
+.vlsi-svg {
+  color: rgba(11, 132, 186, 0.4);
+  /* Base subtle accent color */
+}
+
+/* Pulsing Trace Animations */
+.pulse-trace {
+  stroke-dasharray: 20 200;
+  /* Short dash of 20, long gap of 200 */
+  stroke-linecap: round;
+  animation: pulse-flow 4s linear infinite;
+  stroke: rgba(11, 132, 186, 1);
+  /* Bright cyan for the electricity */
+}
+
+.pulse-trace.reverse {
+  animation: pulse-flow 4s linear infinite reverse;
+}
+
+/* Staggered animation delays so pulses appear randomly */
+.trace-1 {
+  animation-duration: 4.5s;
+  animation-delay: 0s;
+}
+
+.trace-2 {
+  animation-duration: 3.8s;
+  animation-delay: 1.2s;
+}
+
+.trace-3 {
+  animation-duration: 5.2s;
+  animation-delay: 0.5s;
+}
+
+.trace-4 {
+  animation-duration: 4.0s;
+  animation-delay: 2.1s;
+}
+
+.trace-5 {
+  animation-duration: 6.0s;
+  animation-delay: 1.8s;
+}
+
+@keyframes pulse-flow {
+  from {
+    stroke-dashoffset: 220;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Vignette overlay to fade out the edges and embed the diagram nicely */
+.vignette-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Only darken the absolute edges, keep most of the screen transparent */
+  background: radial-gradient(circle at center, transparent 50%, var(--bg-dark-solid) 100%);
+}
+
+/* -------------------------------- */
+/* Variants                         */
+/* -------------------------------- */
+
+/* Sharp variant for the Home screen */
+.animated-bg-container.sharp .vlsi-svg {
+  opacity: 0.4; /* Strong enough to see everywhere, soft enough not to distract */
+}
+
+/* Blurred and abstracted variant for Dashboard */
+.animated-bg-container.blurred .vlsi-svg {
+  transform: scale(1.2);
+  filter: blur(2px); /* Very slight blur to soften it, large blurs obliterate thin lines */
+  opacity: 0.25;
+}

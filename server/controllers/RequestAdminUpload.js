@@ -1,15 +1,13 @@
 const path = require('path');
-const db = require(path.resolve(__dirname , '../pool.js'));
-const query = require(path.resolve(__dirname , '../queries/task_table.js'));
+const db = require(path.resolve(__dirname, '../pool.js'));
+const query = require(path.resolve(__dirname, '../queries/task_table.js'));
 
-const handleRequest = async(req,res) => {
-    try
-    {
-        const result = await db.query(query.adminUpload , [req.user.member_id , req.body.file_name , req.body.file_type , req.body.task_id]);
-        res.status(200).json({success : true , message: "request sent"});
+const handleRequest = async (req, res) => {
+    try {
+        const result = await db.query(query.adminUpload, [req.user.member_id, req.body.file_name, req.body.file_type, req.body.task_id, req.body.file_hash]);
+        res.status(200).json({ success: true, message: "request sent" });
     }
-    catch(error)
-    {
+    catch (error) {
         console.log(`${error.code}`);
         console.log(`${error}`)
         // 1. Handle Duplicates (e.g., Email already exists)
@@ -36,10 +34,10 @@ const handleRequest = async(req,res) => {
             });
         }
         // 4. Catch-All for everything else (Syntax errors, DB crashes)
-        else{
+        else {
             res.status(500).json({
-            success: false,
-            message: "Internal Server Error. Please try again later."
+                success: false,
+                message: "Internal Server Error. Please try again later."
             });
         }
     }

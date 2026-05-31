@@ -1,0 +1,2 @@
+ALTER TABLE task ALTER COLUMN project_id DROP NOT NULL;
+ALTER TABLE task ADD COLUMN event_id INT REFERENCES event(event_id);

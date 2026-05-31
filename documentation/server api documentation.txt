@@ -1,0 +1,331 @@
+============================================================
+SERVER API DOCUMENTATION
+Generated Date: May 18, 2026
+============================================================
+
+------------------------------------------------------------
+1. ADMIN ROUTES (/server/routers/adminRouter.js)
+------------------------------------------------------------
+Purpose: Handles administrative and lead-level tasks like managing members, projects, and tasks.
+
+ACCESS CONTROL MIDDLEWARE:
+- adminCheck : Requires member_role === 'Admin'
+- LeadCheck  : Requires member_role === 'Lead' OR 'Admin'
+
+ENDPOINTS:
+
+[GET]  /ViewApplicants
+       Access: Lead
+       Controller: ApplicantsView.js
+       Description: Fetch list of applicants.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+         - 204 No Content: { "success": true, "message": "No Applicants Available" }
+
+[POST] /AdmitMember
+       Access: Admin
+       Controller: AdmitMember.js
+       Description: Admit an applicant to the club.
+       Request Body: { "role": "string", "applicant_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "member added successfully" }
+
+[PUT]  /SetRole
+       Access: Admin
+       Controller: SetMemberRole.js
+       Description: Change a member's role (e.g., Admin, Lead).
+       Request Body: { "role": "string", "member_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "role updated" }
+
+[PUT]  /SetStatus
+       Access: Admin
+       Controller: SetMemberStatus.js
+       Description: Change a member's status (active/left).
+       Request Body: { "status": "string", "member_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "status updated" }
+
+[POST] /AddProject
+       Access: Lead
+       Controller: AddProject.js
+       Description: Create a new project.
+       Request Body: { "project_name": "string", "project_description": "string", "start_date": "YYYY-MM-DD", "end_date": "YYYY-MM-DD" }
+       Response:
+         - 200 OK: { "success": true, "message": "Project added" }
+
+[POST] /AddTask
+       Access: Lead
+       Controller: AddTasks.js
+       Description: Create a new task.
+       Request Body: { "task_description": "string", "task_assignment_date": "YYYY-MM-DD", "task_due_date": "YYYY-MM-DD", "project_id": "integer", "completion_weightage": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "task added" }
+
+[PUT]  /SetTaskStatus
+       Access: Lead
+       Controller: setTaskStatus.js
+       Description: Update task completion status.
+       Request Body: { "completion": "string", "task_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "task status updated" }
+
+[PUT]  /UpdateProject
+       Access: Lead
+       Controller: UpdateProject.js
+       Description: Modify an existing project.
+       Request Body: { "project_name": "string", "project_description": "string", "start_date": "YYYY-MM-DD", "end_date": "YYYY-MM-DD", "project_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "Project modified" }
+         - 204 No Content: { "success": false, "message": "project not found" }
+
+[PUT]  /UpdateTask
+       Access: Lead
+       Controller: UpdateTasks.js
+       Description: Modify an existing task.
+       Request Body: { "task_description": "string", "task_assignment_date": "YYYY-MM-DD", "task_due_date": "YYYY-MM-DD", "completion_weightage": "integer", "task_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "task updated" }
+         - 204 No Content: { "success": false, "message": "task not found" }
+
+[PUT]  /UpdateResourceAssignment
+       Access: Admin
+       Controller: UpdateTaskResource.js
+       Description: Reassign a resource to a different member.
+       Request Body: { "resource_id": "integer", "member_id": "integer", "resource_assignment_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "resource assignment updated" }
+         - 204 No Content: { "success": false, "message": "resource assignment not found" }
+
+[POST] /AssignResource
+       Access: Admin
+       Controller: AssignTaskResource.js
+       Description: Assign a resource to a task.
+       Request Body: { "task_id": "integer", "resource_id": "integer", "member_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "task resource assigned" }
+
+[POST] /DeleteApplicant
+       Access: Admin
+       Controller: DeleteApplicant.js
+       Description: Reject/Delete an applicant.
+       Request Body: { "applicant_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "Applicant deleted" }
+
+[POST] /DeleteMember
+       Access: Admin
+       Controller: DeleteMember.js
+       Description: Remove a member from the club.
+       Request Body: { "member_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "member deleted" }
+
+[POST] /DeleteTaskAssignment
+       Access: Lead
+       Controller: DeleteTaskAssignment.js
+       Description: Remove a task assignment from a member.
+       Request Body: { "assignment_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "assignment deleted" }
+
+[POST] /DeleteTask
+       Access: Lead
+       Controller: DeleteTasks.js
+       Description: Delete a task.
+       Request Body: { "task_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "task deleted" }
+
+[POST] /RetriveResource
+       Access: Admin
+       Controller: RetriveResource.js
+       Description: Retrieve/unassign a resource.
+       Request Body: { "resource_assignment_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "resource retrieved" }
+
+
+------------------------------------------------------------
+2. MEMBER ROUTES (/server/routers/memberRouter.js)
+------------------------------------------------------------
+Purpose: Handles regular member actions like viewing active projects, posts, and personal assignments.
+
+ACCESS CONTROL MIDDLEWARE:
+Assumed to be protected by standard authentication token middleware globally.
+(req.user contains member details like member_id)
+
+ENDPOINTS:
+
+[GET]  /MemberProjects
+       Controller: FetchStudentProjects.js
+       Description: Fetch projects assigned to the logged-in member.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+
+[GET]  /ActiveProjects
+       Controller: ActiveProjects.js
+       Description: List all currently active projects.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "Data": [...] }
+         - 204 No Content: { "success": true, "message": "No active projects" }
+
+[GET]  /ProjectDetails
+       Controller: ProjectDetails.js
+       Description: View specific details of a project.
+       Request Query: ?project_id=<integer>
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+
+[GET]  /ActiveEvents
+       Controller: ActiveEvents.js
+       Description: List all upcoming/active events.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Data Found", "Data": [...] }
+         - 204 No Content: { "success": true, "message": "No Active Events" }
+
+[GET]  /AvailableResources
+       Controller: AvailableResources.js
+       Description: List club resources that are currently unassigned.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+         - 204 No Content: { "success": true, "message": "No resources Available" }
+
+[GET]  /StudentResources
+       Controller: StudentResources.js
+       Description: List resources currently held by the logged-in member.
+       Request: {} (Uses req.user.member_id internally)
+       Response:
+         - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+
+[GET]  /getComments
+       Controller: GetComments.js
+       Description: Fetch comments for a specific post/thread.
+       Request Query: ?post_id=<integer>
+       Response:
+         - 200 OK: { "success": true, "data": [...] }
+
+[GET]  /getTopPosts
+       Controller: GetTopPosts.js
+       Description: Fetch top-voted posts from the discussion board.
+       Request Query: ?limit=<integer>&offset=<integer>
+       Response:
+         - 200 OK: { "success": true, "data": [...] }
+
+[GET]  /getLatestPosts
+       Controller: GetLatestPosts.js
+       Description: Fetch the most recent posts.
+       Request Query: ?limit=<integer>&offset=<integer>
+       Response:
+         - 200 OK: { "success": true, "data": [...] }
+
+[GET]  /getByTagsLatest
+       Controller: GetByTagsLatest.js
+       Description: Fetch recent posts filtered by a specific tag.
+       Request Query: ?tag=<string>&limit=<integer>&offset=<integer>
+       Response:
+         - 200 OK: { "success": true, "data": [...] }
+
+[GET]  /getByTagsTop
+       Controller: GetByTagsTop.js
+       Description: Fetch top posts filtered by a specific tag.
+       Request Query: ?tag=<string>&limit=<integer>&offset=<integer>
+       Response:
+         - 200 OK: { "success": true, "data": [...] }
+
+[GET]  /RefreshToken
+       Controller: RefreshToken.js
+       Description: Renew authentication JWT token.
+       Request: Cookie containing 'jwt'
+       Response:
+         - 200 OK: { "success": true, "token": "<new_jwt_token>" }
+
+[GET]  /LogOut
+       Controller: LogOut.js
+       Description: Invalidate token / log out user.
+       Request: {}
+       Response:
+         - 200 OK: { "success": true, "message": "Logged out" }
+
+[POST] /DeleteAttachment
+       Controller: DeleteAttachment.js
+       Description: Delete a task attachment uploaded by the member.
+       Request Body: { "attachment_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "Attachment deleted" }
+
+[POST] /HandleRequest
+       Controller: TaskHandleRequest.js
+       Description: Submit a request to be assigned to a specific task.
+       Request Body: { "task_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "request sent" }
+
+[POST] /post
+       Controller: Post.js
+       Description: Create a new discussion board post.
+       Request Body: { "discussion_header": "string", "discussion_body": "string", "discussion_tag": "string", "tag_id": "integer" }
+       Response:
+         - 200 OK: { "success": true, "message": "Post created" }
+
+
+------------------------------------------------------------
+3. USER (PUBLIC) ROUTES (/server/routers/userRouter.js)
+------------------------------------------------------------
+Purpose: Handles authentication and onboarding for users who are not yet logged in or authenticated.
+
+ENDPOINTS:
+
+[POST] /apply
+       Controller: JoinRequest.js
+       Description: Submit a new application to join the club.
+       Request Body: { "applicant_name": "string", "password": "string", "applicant_roll_no": "string", "applicant_email": "string", "domain": "string", "application_url": "string" }
+       Response:
+         - 200 OK: { "success": true, "message": "Application submitted successfully" }
+
+[POST] /SignIn
+       Controller: SignIn.js
+       Description: Authenticate a member and receive JWT tokens.
+       Request Body: { "email": "string", "password": "string" }
+       Response:
+         - 200 OK: { "success": true, "message": "valid password", "data": { "member_id": "integer", "member_name": "string" } } (Also sets JWT cookie)
+         - 401 Unauthorized: { "success": false, "message": "Invalid password" }
+         - 204 No Content: { "success": false, "message": "No user found" }
+
+
+------------------------------------------------------------
+4. ORPHANED / UNLINKED ROUTES
+------------------------------------------------------------
+Purpose: The following controllers exist in the codebase but are not currently linked to any router. 
+They need to be integrated for the file upload features to work.
+
+- RequestAdminUpload.js
+  Description: Member requests an upload approval from an admin.
+  Request Body: { "file_name": "string", "file_type": "string", "task_id": "integer" }
+  Response: 200 OK: { "success": true, "message": "request sent" }
+
+- viewUploadRequests.js
+  Description: Admin views pending upload requests.
+  Request: {}
+  Response: 
+    - 200 OK: { "success": true, "message": "Data found", "data": [...] }
+    - 204 No Content: { "success": false, "message": "No requests found" }
+
+- UploadAdminAttachment.js
+  Description: Handles the actual upload logic for admin approvals.
+  Request Body: { "member_id": "integer", "task_id": "integer", "file_name": "string", "file_type": "string", "file_hash": "string" }
+  Response: 200 OK: { "success": true, "message": "attachment upload request accepted", "tempUrl": "string" }
+
+- UploadTaskAttachment.js
+  Description: Direct task attachment upload.
+  Request Body: { "member_id": "integer", "task_id": "integer", "file_name": "string", "file_type": "string", "file_hash": "string" }
+  Response: 200 OK: { "success": true, "message": "link sent", "data": { "worker_url": "string" } }
+
+============================================================
+END OF DOCUMENTATION
+============================================================

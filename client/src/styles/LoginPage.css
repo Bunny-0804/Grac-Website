@@ -18,11 +18,11 @@
     color: #ffffff;
 
     /* Glassmorphism Effect */
-    background: rgba(255, 255, 255, 0.05); /* Very sheer white */
-    backdrop-filter: blur(20px);           /* Strong blur behind it */
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Deep shadow for depth */
+    background: rgba(11, 132, 186, 0.08); /* More visible blue tint */
+    backdrop-filter: blur(6px); /* Lower blur so the VLSI pattern shows through */
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Stronger shadow to lift it off the complex background */
 }
 
 .login-title {
@@ -46,9 +46,12 @@
     padding: 15px 20px;
     font-size: 1rem;
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.07); /* More transparent than container */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Crisper border */
-    border-radius: 12px; /* Soft, liquid-like corners */
+    background: rgba(255, 255, 255, 0.07);
+    /* More transparent than container */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* Crisper border */
+    border-radius: 12px;
+    /* Soft, liquid-like corners */
     outline: none;
     transition: all 0.3s ease;
 
@@ -64,9 +67,12 @@
 /* Effect when clicking inside the input */
 .liquid-glass-input:focus {
     background: rgba(255, 255, 255, 0.12);
-    border-color: #0ea5e9; /* Accent blue border on focus */
-    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); /* Subtle blue glow */
-    transform: scale(1.02); /* Slight pulse effect */
+    border-color: #0ea5e9;
+    /* Accent blue border on focus */
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    /* Subtle blue glow */
+    transform: scale(1.02);
+    /* Slight pulse effect */
 }
 
 
@@ -76,25 +82,30 @@
     width: 100%;
     padding: 15px;
     margin-top: 10px;
-    
-    background-color: #0ea5e9; /* The specific bright sky blue */
+
+    background-color: #0ea5e9;
+    /* The specific bright sky blue */
     color: white;
     border: none;
-    border-radius: 50px; /* Full pill shape */
-    
+    border-radius: 50px;
+    /* Full pill shape */
+
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    
+
     /* A soft glow shadow beneath the button */
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 6, 18, 0.85);
 }
 
 .blue-pill-btn:hover {
-    background-color: #0284c7; /* Slightly darker on hover */
-    transform: translateY(-3px); /* Lifts up slightly */
-    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.6); /* Intense glow on hover */
+    background-color: #0284c7;
+    /* Slightly darker on hover */
+    transform: translateY(-3px);
+    /* Lifts up slightly */
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.6);
+    /* Intense glow on hover */
 }
 
 .blue-pill-btn:active {
