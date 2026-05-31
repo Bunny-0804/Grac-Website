@@ -1,14 +1,17 @@
 import React from 'react';
 import '../styles/LoginPage.css';
 import { useNavigate } from 'react-router-dom';
+import AnimatedBackground from '../components/AnimatedBackground.jsx';
 
 function LoginPage() {
 
     const navigate = useNavigate();
 
     return (
-    <div className="login-page-container">
-      {/* The Glass Login Box */}
+    <>
+      <AnimatedBackground variant="sharp" />
+      <div className="login-page-container">
+        {/* The Glass Login Box */}
       <div className="glass-login-box">
         <h2 className="login-title">Welcome Back</h2>
         <p className="login-subtitle">Please enter your details.</p>
@@ -35,12 +38,13 @@ function LoginPage() {
           </div>
 
           {/* The Blue Login Button */}
-          <button type="submit" className="blue-pill-btn" onClick={() => navigate('/StudentHome')}>
+          <button type="submit" className="blue-pill-btn" onClick={(e) => { e.preventDefault(); navigate('/dashboard'); }}>
             Login
           </button>
         </form>
       </div>
     </div>
+    </>
   );
 }
 

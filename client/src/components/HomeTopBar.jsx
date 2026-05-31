@@ -26,7 +26,7 @@ function HomeTopBar()
             </ul> 
             <div className="LoginButtons">
                 <button className="AuthButton BtnLogin" onClick={() => navigate('/login')}>Login</button>
-                <button className="AuthButton BtnSignup" onClick={() => navigate('/login')}>Join the club</button>
+                <button className="AuthButton BtnSignup" onClick={() => navigate('/apply')}>Join the club</button>
             </div>  
         </div>
         </>    

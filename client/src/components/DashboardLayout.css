@@ -1,0 +1,123 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar-wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
+}
+
+/* The Trigger Zone that rests on the left edge */
+.sidebar-trigger-zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 60px;
+  z-index: 101; /* Keep above sidebar so it's always hoverable */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 25px;
+  cursor: pointer;
+}
+
+.trigger-logo {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 4px;
+}
+
+.trigger-logo span {
+  color: var(--accent-blue);
+}
+
+.dashboard-sidebar {
+  position: absolute;
+  left: calc(-1 * var(--sidebar-width));
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  z-index: 100;
+  transition: transform var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border-radius: 0 16px 16px 0;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  background: var(--bg-dark);
+}
+
+/* Pure CSS Hover: When the wrapper is hovered, slide the sidebar in */
+.sidebar-wrapper:hover .dashboard-sidebar {
+  transform: translateX(var(--sidebar-width));
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 50px; /* Offset text slightly since the trigger logo is there */
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-left: 40px; /* Offset links slightly to clear the trigger zone */
+}
+
+.sidebar-nav a {
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: var(--transition-fast);
+}
+
+.sidebar-nav a:hover {
+  background: var(--glass-highlight);
+}
+
+.profile-link {
+  margin-top: auto;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 20px;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-left: 60px; /* Room for the trigger zone */
+  /* No shifting necessary, the sidebar slides OVER the main content smoothly */
+}
+
+.dashboard-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin: 10px 20px;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.dashboard-scrollable-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scroll-behavior: smooth;
+}
